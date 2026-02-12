@@ -29,11 +29,11 @@ def save_stock_ranking():
             return
 
         # 등락률 상위 50개 정렬
-        df_sorted = df.sort_values(by="등락률", ascending=False).head(50)
+        df_sorted = df.sort_values(by="등락률", ascending=False).head(20)
         
         # 파일명 설정 (예: 20260212_09시00분_순위.csv)
         filename = f"{folder_path}/{today}_{now.strftime('%H시%M분')}_순위.csv"
-        df_sorted.to_csv(filename, encoding="cp949")
+        df_sorted.to_csv(filename, encoding="utf-8-sig")
         
         print(f"✅ 바탕화면 저장 완료: {filename}")
         
